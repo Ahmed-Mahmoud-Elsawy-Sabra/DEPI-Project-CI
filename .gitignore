@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+**/.vs/
+**/*.csproj.user
+**/*.pubxml.user
+**/*.pfx
+**/*.publishsettings
+**/appsettings.Local.json
+**/appsettings.Production.json
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+build/
+*.log

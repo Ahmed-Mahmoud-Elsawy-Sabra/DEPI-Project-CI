@@ -1,0 +1,19 @@
+name: .NET build verification
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - run: dotnet restore backend/DEPI-Project.sln
+      - run: dotnet build backend/DEPI-Project.sln --configuration Release --no-restore
